@@ -1,0 +1,174 @@
+<div class="container mx-auto px-4 py-8">
+  <div class="max-w-2xl mx-auto">
+    <!-- Título -->
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">Editar Propiedad</h2>
+    
+    <!-- Formulario - ESTRUCTURA SIMILAR a alumnos -->
+    <form (ngSubmit)="modificar()" class="bg-white rounded-lg shadow-md p-6">
+      
+      <!-- ID (solo lectura, como matrícula en alumnos) -->
+      <div class="mb-4">
+        <label class="block text-gray-700 text-sm font-bold mb-2">
+          ID Propiedad
+        </label>
+        <input
+          type="text"
+          [value]="regPropiedad.id_propiedad"
+          class="w-full p-3 border border-gray-300 rounded-lg bg-gray-100"
+          readonly
+          disabled
+        >
+      </div>
+
+      <!-- Título -->
+      <div class="mb-4">
+        <label class="block text-gray-700 text-sm font-bold mb-2">
+          Título *
+        </label>
+        <input
+          type="text"
+          [(ngModel)]="regPropiedad.titulo"
+          name="titulo"
+          class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+          required
+        >
+      </div>
+
+      <!-- Descripción -->
+      <div class="mb-4">
+        <label class="block text-gray-700 text-sm font-bold mb-2">
+          Descripción
+        </label>
+        <textarea
+          [(ngModel)]="regPropiedad.descripcion"
+          name="descripcion"
+          rows="3"
+          class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+        ></textarea>
+      </div>
+
+      <!-- Precio -->
+      <div class="mb-4">
+        <label class="block text-gray-700 text-sm font-bold mb-2">
+          Precio *
+        </label>
+        <input
+          type="number"
+          [(ngModel)]="regPropiedad.precio"
+          name="precio"
+          class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+          required
+          min="0"
+          step="1000"
+        >
+      </div>
+
+      <!-- Dirección y Ciudad (en línea como en alumnos) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <div>
+          <label class="block text-gray-700 text-sm font-bold mb-2">
+            Dirección
+          </label>
+          <input
+            type="text"
+            [(ngModel)]="regPropiedad.direccion"
+            name="direccion"
+            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+          >
+        </div>
+        
+        <div>
+          <label class="block text-gray-700 text-sm font-bold mb-2">
+            Ciudad *
+          </label>
+          <input
+            type="text"
+            [(ngModel)]="regPropiedad.ciudad"
+            name="ciudad"
+            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+            required
+          >
+        </div>
+      </div>
+
+      <!-- Tipo y Estado (en línea) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <div>
+          <label class="block text-gray-700 text-sm font-bold mb-2">
+            Tipo *
+          </label>
+          <select
+            [(ngModel)]="regPropiedad.tipo"
+            name="tipo"
+            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+            required
+          >
+            <option value="">Seleccionar tipo</option>
+            <option value="casa">Casa</option>
+            <option value="departamento">Departamento</option>
+            <option value="terreno">Terreno</option>
+            <option value="oficina">Oficina</option>
+            <option value="local">Local</option>
+          </select>
+        </div>
+        
+        <div>
+          <label class="block text-gray-700 text-sm font-bold mb-2">
+            Estado *
+          </label>
+          <select
+            [(ngModel)]="regPropiedad.estado"
+            name="estado"
+            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+            required
+          >
+            <option value="">Seleccionar estado</option>
+            <option value="disponible">Disponible</option>
+            <option value="vendida">Vendida</option>
+            <option value="rentada">Rentada</option>
+            <option value="inactiva">Inactiva</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Imagen -->
+      <div class="mb-6">
+        <label class="block text-gray-700 text-sm font-bold mb-2">
+          URL de la Imagen
+        </label>
+        <input
+          type="text"
+          [(ngModel)]="regPropiedad.imagen"
+          name="imagen"
+          class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+          placeholder="https://ejemplo.com/imagen.jpg"
+        >
+        <p class="text-sm text-gray-500 mt-1">
+          Dejar vacío para usar imagen por defecto
+        </p>
+      </div>
+
+      <!-- Botones - IGUALES en estilo a alumnos -->
+      <div class="flex gap-3">
+        <button
+          type="submit"
+          class="flex-1 bg-blue-700 hover:bg-blue-800 text-white 
+                 font-medium py-3 px-4 rounded-lg focus:ring-4 focus:ring-blue-300"
+        >
+          <i class="fas fa-save mr-2"></i>
+          Guardar Cambios
+        </button>
+        
+        <button
+          type="button"
+          [routerLink]="['/inmobiliaria/propiedades']"
+          class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 
+                 font-medium py-3 px-4 rounded-lg"
+        >
+          <i class="fas fa-times mr-2"></i>
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

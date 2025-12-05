@@ -1,0 +1,20 @@
+/* Estilos para validación */
+.ng-valid:not(form) {
+  border-left: 5px solid #10b981; /* green-500 */
+}
+
+.ng-invalid:not(form) {
+  border-left: 5px solid #ef4444; /* red-500 */
+}
+
+/* Estilos para focus */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  ring-width: 2px;
+}
+
+/* Estilos para botón deshabilitado */
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -1,0 +1,68 @@
+<form (ngSubmit)="eliminar()" class="max-w-sm mx-auto">
+  <!-- Mostrar datos de la propiedad (solo lectura) -->
+  <div class="mb-4">
+    <label class="block text-gray-700 text-sm font-bold mb-2">ID Propiedad</label>
+    <input
+      type="text"
+      class="bg-gray-100 border border-gray-300 text-gray-900 text-sm rounded-lg 
+             block w-full p-2.5 cursor-not-allowed"
+      [value]="regPropiedad.id_propiedad"
+      disabled
+    />
+  </div>
+
+  <div class="mb-4">
+    <label class="block text-gray-700 text-sm font-bold mb-2">Título</label>
+    <input
+      type="text"
+      class="bg-gray-100 border border-gray-300 text-gray-900 text-sm rounded-lg 
+             block w-full p-2.5 cursor-not-allowed"
+      [value]="regPropiedad.titulo"
+      disabled
+    />
+  </div>
+
+  <div class="mb-4">
+    <label class="block text-gray-700 text-sm font-bold mb-2">Precio</label>
+    <input
+      type="text"
+      class="bg-gray-100 border border-gray-300 text-gray-900 text-sm rounded-lg 
+             block w-full p-2.5 cursor-not-allowed"
+      [value]="regPropiedad.precio | currency"
+      disabled
+    />
+  </div>
+
+  <div class="mb-4">
+    <label class="block text-gray-700 text-sm font-bold mb-2">Ciudad</label>
+    <input
+      type="text"
+      class="bg-gray-100 border border-gray-300 text-gray-900 text-sm rounded-lg 
+             block w-full p-2.5 cursor-not-allowed"
+      [value]="regPropiedad.ciudad"
+      disabled
+    />
+  </div>
+
+  <!-- Botones -->
+  <div class="flex gap-2">
+    <button
+      type="submit"
+      class="text-white bg-red-700 hover:bg-red-800 focus:ring-4 
+             focus:outline-none focus:ring-red-300 font-medium rounded-lg 
+             text-sm px-5 py-2.5 text-center"
+    >
+      Eliminar
+    </button>
+    
+    <button
+      type="button"
+      class="text-white bg-gray-700 hover:bg-gray-800 focus:ring-4 
+             focus:outline-none focus:ring-gray-300 font-medium rounded-lg 
+             text-sm px-5 py-2.5 text-center"
+      [routerLink]="['/inmobiliaria/propiedades']"
+    >
+      Cancelar
+    </button>
+  </div>
+</form>

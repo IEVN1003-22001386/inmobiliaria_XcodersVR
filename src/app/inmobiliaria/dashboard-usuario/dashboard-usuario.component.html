@@ -1,0 +1,290 @@
+<div class="min-h-screen bg-gray-50">
+  <!-- Sidebar + Main Content -->
+  <div class="flex">
+    <!-- Sidebar oscuro (como en tu vista) -->
+    <div class="hidden md:block w-64 bg-gray-900 min-h-screen">
+      <div class="p-6 border-b border-gray-800">
+        <div class="flex items-center">
+          <div class="bg-green-500 text-white font-bold px-3 py-1 rounded mr-3">
+            XcodersVR
+          </div>
+          <div class="text-white font-bold">XcodersVR</div>
+        </div>
+      </div>
+      
+      <nav class="p-4 space-y-1">
+        <a [routerLink]="['/inmobiliaria/dashboard-usuario']" 
+           class="flex items-center p-3 text-white bg-gray-800 rounded">
+          <i class="fas fa-home mr-3"></i>
+          <span>Inicio</span>
+        </a>
+        <a href="#" 
+           class="flex items-center p-3 text-gray-300 hover:text-white hover:bg-gray-800 rounded">
+          <i class="fas fa-hands-helping mr-3"></i>
+          <span>Interacción</span>
+        </a>
+        <a [routerLink]="['/inmobiliaria/agendar']" 
+           class="flex items-center p-3 text-gray-300 hover:text-white hover:bg-gray-800 rounded">
+          <i class="fas fa-calendar-alt mr-3"></i>
+          <span>Citas Agendadas</span>
+        </a>
+        <a href="#" 
+           class="flex items-center p-3 text-gray-300 hover:text-white hover:bg-gray-800 rounded">
+          <i class="fas fa-road mr-3"></i>
+          <span>Recorridos Hechos</span>
+        </a>
+        <a href="#" 
+           class="flex items-center p-3 text-gray-300 hover:text-white hover:bg-gray-800 rounded">
+          <i class="fas fa-share-alt mr-3"></i>
+          <span>Compartidos</span>
+        </a>
+        <a [routerLink]="['/inmobiliaria/favoritos']" 
+           class="flex items-center p-3 text-gray-300 hover:text-white hover:bg-gray-800 rounded">
+          <i class="fas fa-heart mr-3"></i>
+          <span>Favoritos</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="flex-1">
+      <!-- Top Bar -->
+      <header class="bg-white shadow-sm border-b">
+        <div class="px-6 py-4 flex justify-between items-center">
+          <h1 class="text-2xl font-bold text-gray-800">Panel de Usuario</h1>
+          <div class="flex items-center">
+            <span class="font-medium mr-2">Usuario</span>
+            <div class="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center">
+              U
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Contenido -->
+      <main class="p-6">
+        <!-- Banner -->
+        <div class="bg-green-600 text-white rounded-xl p-8 mb-8">
+          <h2 class="text-3xl font-bold mb-2">Panel de Usuario</h2>
+          <p class="opacity-90">Consulta estadísticas y controla tu cuenta desde este panel</p>
+        </div>
+
+        <!-- Tarjetas de estadísticas -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <!-- Citas Agendadas -->
+          <div class="bg-white rounded-xl shadow-md p-6">
+            <div class="flex items-center mb-4">
+              <div class="text-green-600 mr-3">
+                <i class="fas fa-calendar-alt text-2xl"></i>
+              </div>
+              <div class="text-3xl font-bold text-green-600">{{ estadisticas.citasAgendadas }}</div>
+            </div>
+            <div class="text-gray-800 font-medium">Citas Agendadas</div>
+            <a [routerLink]="['/inmobiliaria/agendar']" class="text-sm text-green-600 hover:text-green-800 mt-2 inline-block">
+              Ver mis citas →
+            </a>
+          </div>
+
+          <!-- Recorridos Hechos -->
+          <div class="bg-white rounded-xl shadow-md p-6">
+            <div class="flex items-center mb-4">
+              <div class="text-blue-600 mr-3">
+                <i class="fas fa-map-marker-alt text-2xl"></i>
+              </div>
+              <div class="text-3xl font-bold text-blue-600">{{ estadisticas.recorridosHechos }}</div>
+            </div>
+            <div class="text-gray-800 font-medium">Recorridos Hechos</div>
+            <a href="#" class="text-sm text-blue-600 hover:text-blue-800 mt-2 inline-block">
+              Ver historial →
+            </a>
+          </div>
+
+          <!-- Usos de Tecnología -->
+          <div class="bg-white rounded-xl shadow-md p-6">
+            <div class="flex items-center mb-4">
+              <div class="text-yellow-600 mr-3">
+                <i class="fas fa-lightbulb text-2xl"></i>
+              </div>
+              <div class="text-3xl font-bold text-yellow-600">{{ estadisticas.usosTecnologia }}</div>
+            </div>
+            <div class="text-gray-800 font-medium">Usos de Tecnología</div>
+            <a href="#" class="text-sm text-yellow-600 hover:text-yellow-800 mt-2 inline-block">
+              Explorar VR →
+            </a>
+          </div>
+
+          <!-- Favoritos -->
+          <div class="bg-white rounded-xl shadow-md p-6">
+            <div class="flex items-center mb-4">
+              <div class="text-purple-600 mr-3">
+                <i class="fas fa-heart text-2xl"></i>
+              </div>
+              <div class="text-3xl font-bold text-purple-600">{{ estadisticas.favoritos }}</div>
+            </div>
+            <div class="text-gray-800 font-medium">Favoritos</div>
+            <a [routerLink]="['/inmobiliaria/favoritos']" class="text-sm text-purple-600 hover:text-purple-800 mt-2 inline-block">
+              Ver favoritos →
+            </a>
+          </div>
+        </div>
+
+        <!-- Sección de próximas citas -->
+        <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="text-xl font-bold text-gray-800">Próximas Citas</h3>
+            <a [routerLink]="['/inmobiliaria/agendar']" class="text-sm text-blue-600 hover:text-blue-800">
+              Agendar nueva cita →
+            </a>
+          </div>
+          
+          <div *ngIf="proximasCitas.length > 0; else sinCitas" class="space-y-4">
+            <div *ngFor="let cita of proximasCitas" 
+                 class="flex items-center p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+              <div class="w-16 h-16 bg-gray-200 rounded-lg overflow-hidden mr-4">
+                <img [src]="cita.imagen" [alt]="cita.propiedad" class="w-full h-full object-cover">
+              </div>
+              <div class="flex-1">
+                <h4 class="font-medium text-gray-800">{{ cita.propiedad }}</h4>
+                <div class="flex items-center text-sm text-gray-600 mt-1">
+                  <i class="far fa-calendar mr-2"></i>
+                  <span>{{ formatDate(cita.fecha) }} a las {{ cita.hora }}</span>
+                  <span class="mx-2">•</span>
+                  <span [class]="'font-medium ' + getTipoCitaClass(cita.tipo)">
+                    <i [class]="getTipoCitaIcon(cita.tipo) + ' mr-1'"></i>
+                    {{ cita.tipo | uppercase }}
+                  </span>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <button 
+                  [routerLink]="['/inmobiliaria/detalle', cita.id]"
+                  class="text-blue-600 hover:text-blue-800 p-2"
+                  title="Ver detalles"
+                >
+                  <i class="fas fa-eye"></i>
+                </button>
+                <button 
+                  (click)="cancelarCita(cita.id)"
+                  class="text-red-600 hover:text-red-800 p-2"
+                  title="Cancelar cita"
+                >
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <ng-template #sinCitas>
+            <div class="text-center py-8">
+              <i class="far fa-calendar text-gray-300 text-3xl mb-3"></i>
+              <p class="text-gray-500 mb-4">No tienes citas programadas</p>
+              <a [routerLink]="['/inmobiliaria/propiedades']" 
+                 class="inline-block bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg">
+                <i class="fas fa-search mr-2"></i>
+                Explorar propiedades
+              </a>
+            </div>
+          </ng-template>
+        </div>
+
+        <!-- Sección de propiedades favoritas -->
+        <div class="bg-white rounded-xl shadow-md p-6">
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="text-xl font-bold text-gray-800">Mis Favoritos</h3>
+            <a [routerLink]="['/inmobiliaria/favoritos']" class="text-sm text-blue-600 hover:text-blue-800">
+              Ver todos →
+            </a>
+          </div>
+          
+          <div *ngIf="propiedadesFavoritas.length > 0; else sinFavoritos" 
+               class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div *ngFor="let propiedad of propiedadesFavoritas" 
+                 class="border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow">
+              <div class="relative">
+                <img [src]="propiedad.imagen" [alt]="propiedad.titulo" 
+                     class="w-full h-48 object-cover">
+                <button 
+                  (click)="eliminarFavorito(propiedad.id)"
+                  class="absolute top-3 right-3 text-red-600 hover:text-red-800 bg-white rounded-full p-2"
+                  title="Eliminar de favoritos"
+                >
+                  <i class="fas fa-heart"></i>
+                </button>
+              </div>
+              <div class="p-4">
+                <h4 class="font-bold text-gray-800 mb-2">{{ propiedad.titulo }}</h4>
+                <div class="flex items-center text-gray-600 mb-3">
+                  <i class="fas fa-map-marker-alt mr-2"></i>
+                  <span>{{ propiedad.ciudad }}</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-xl font-bold text-green-600">
+                    {{ formatPrice(propiedad.precio) }}
+                  </span>
+                  <a [routerLink]="['/inmobiliaria/detalle', propiedad.id]" 
+                     class="text-blue-600 hover:text-blue-800 font-medium">
+                    Ver detalles
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ng-template #sinFavoritos>
+            <div class="text-center py-8">
+              <i class="far fa-heart text-gray-300 text-3xl mb-3"></i>
+              <p class="text-gray-500 mb-4">No tienes propiedades favoritas</p>
+              <a [routerLink]="['/inmobiliaria/propiedades']" 
+                 class="inline-block bg-purple-600 hover:bg-purple-700 text-white font-medium py-2 px-4 rounded-lg">
+                <i class="fas fa-heart mr-2"></i>
+                Explorar y agregar favoritos
+              </a>
+            </div>
+          </ng-template>
+        </div>
+
+        <!-- Acciones rápidas -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <a [routerLink]="['/inmobiliaria/perfil']" 
+             class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-user text-blue-600 text-xl"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-gray-800">Mi Perfil</h4>
+                <p class="text-sm text-gray-600">Actualiza tu información personal</p>
+              </div>
+            </div>
+          </a>
+
+          <a [routerLink]="['/inmobiliaria/agendar']" 
+             class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-calendar-plus text-green-600 text-xl"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-gray-800">Nueva Cita</h4>
+                <p class="text-sm text-gray-600">Agendar visita o tour VR</p>
+              </div>
+            </div>
+          </a>
+
+          <a [routerLink]="['/contacto']" 
+             class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow">
+            <div class="flex items-center mb-4">
+              <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-headset text-purple-600 text-xl"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-gray-800">Soporte</h4>
+                <p class="text-sm text-gray-600">¿Necesitas ayuda?</p>
+              </div>
+            </div>
+          </a>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>

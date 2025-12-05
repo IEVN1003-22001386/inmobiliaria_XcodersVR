@@ -1,0 +1,259 @@
+<div class="min-h-screen bg-gray-50 py-4 md:py-8">
+  <div class="max-w-6xl mx-auto px-4">
+    
+    <!-- Ruta de navegación -->
+    <nav class="mb-6">
+      <ol class="flex items-center space-x-2 text-sm">
+        <li>
+          <a [routerLink]="['/inmobiliaria/propiedades']" class="text-blue-600 hover:text-blue-800">
+            <i class="fas fa-home mr-1"></i> Propiedades
+          </a>
+        </li>
+        <li><i class="fas fa-chevron-right text-gray-400"></i></li>
+        <li class="text-gray-600 truncate">{{ propiedad.titulo }}</li>
+      </ol>
+    </nav>
+
+    <!-- Tarjeta principal -->
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden mb-8">
+      
+      <!-- Encabezado VR -->
+      <div class="bg-green-600 text-white px-6 py-3 flex items-center justify-between">
+        <div class="flex items-center">
+          <i class="fas fa-vr-cardboard mr-2"></i>
+          <span class="font-semibold">Tour VR Disponible</span>
+        </div>
+        <span class="text-sm bg-green-700 px-3 py-1 rounded-full">
+          ID: {{ propiedad.id_propiedad }}
+        </span>
+      </div>
+
+      <div class="md:flex">
+        <!-- Columna izquierda: Imagen -->
+        <div class="md:w-1/2 p-6">
+          <div class="rounded-lg overflow-hidden shadow-md mb-4">
+            <img 
+              [src]="propiedad.imagen || 'https://via.placeholder.com/600x400/cccccc/666666?text=Sin+Imagen'" 
+              [alt]="propiedad.titulo"
+              class="w-full h-64 md:h-80 object-cover hover:scale-105 transition-transform duration-300"
+            />
+          </div>
+          
+          <!-- Mini galería (simulada) -->
+          <div class="grid grid-cols-3 gap-2">
+            <div class="h-20 bg-gray-200 rounded overflow-hidden cursor-pointer">
+              <img [src]="propiedad.imagen" class="w-full h-full object-cover">
+            </div>
+            <div class="h-20 bg-gray-300 rounded overflow-hidden cursor-pointer">
+              <div class="w-full h-full flex items-center justify-center text-gray-500">
+                <i class="fas fa-image"></i>
+              </div>
+            </div>
+            <div class="h-20 bg-gray-300 rounded overflow-hidden cursor-pointer">
+              <div class="w-full h-full flex items-center justify-center text-gray-500">
+                <i class="fas fa-video"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Información -->
+        <div class="md:w-1/2 p-6">
+          <!-- Título y ubicación -->
+          <div class="mb-4">
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2">{{ propiedad.titulo }}</h1>
+            <div class="flex items-center text-gray-600">
+              <i class="fas fa-map-marker-alt mr-2"></i>
+              <span>{{ propiedad.direccion }}, {{ propiedad.ciudad }}</span>
+            </div>
+          </div>
+
+          <!-- Precio y estado -->
+          <div class="mb-6 p-4 bg-gray-50 rounded-lg">
+            <div class="flex justify-between items-center">
+              <div>
+                <p class="text-2xl md:text-3xl font-bold text-green-600">
+                  {{ formatPrice(propiedad.precio) }}
+                </p>
+                <p class="text-sm text-gray-500">Precio de venta</p>
+              </div>
+              <span [class]="'px-4 py-2 rounded-full font-medium ' + getEstadoClass(propiedad.estado)">
+                {{ propiedad.estado }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Características principales -->
+          <div class="mb-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-3">Características</h3>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+              <div class="text-center p-3 bg-blue-50 rounded-lg">
+                <i class="fas fa-bed text-blue-600 text-xl mb-2"></i>
+                <div class="font-bold text-gray-800">{{ caracteristicas.habitaciones }}</div>
+                <div class="text-sm text-gray-600">Habitaciones</div>
+              </div>
+              <div class="text-center p-3 bg-green-50 rounded-lg">
+                <i class="fas fa-bath text-green-600 text-xl mb-2"></i>
+                <div class="font-bold text-gray-800">{{ caracteristicas.banos }}</div>
+                <div class="text-sm text-gray-600">Baños</div>
+              </div>
+              <div class="text-center p-3 bg-purple-50 rounded-lg">
+                <i class="fas fa-ruler-combined text-purple-600 text-xl mb-2"></i>
+                <div class="font-bold text-gray-800">{{ caracteristicas.metrosCuadrados }} m²</div>
+                <div class="text-sm text-gray-600">Área</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Descripción -->
+          <div class="mb-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Descripción</h3>
+            <p class="text-gray-600 leading-relaxed whitespace-pre-line">
+              {{ propiedad.descripcion || 'Esta propiedad no cuenta con descripción detallada.' }}
+            </p>
+          </div>
+
+          <!-- Acciones principales -->
+          <div class="mb-6">
+            <div class="flex flex-col sm:flex-row gap-3">
+              <!-- Botón Agendar Tour VR -->
+              <button
+                [routerLink]="['/inmobiliaria/agendar', propiedad.id_propiedad]"
+                class="flex-1 bg-green-600 hover:bg-green-700 text-white 
+                       font-medium py-3 px-6 rounded-lg flex items-center justify-center transition-colors"
+              >
+                <i class="fas fa-vr-cardboard mr-2"></i>
+                Agendar Tour VR
+              </button>
+
+              <!-- Botón Contactar -->
+              <button
+                [routerLink]="['/contacto']"
+                class="flex-1 bg-blue-600 hover:bg-blue-700 text-white 
+                       font-medium py-3 px-6 rounded-lg flex items-center justify-center transition-colors"
+              >
+                <i class="fas fa-phone mr-2"></i>
+                Contactar Agente
+              </button>
+            </div>
+          </div>
+
+          <!-- Acciones secundarias -->
+          <div class="flex justify-between items-center pt-4 border-t border-gray-200">
+            <div class="flex gap-2">
+              <button
+                (click)="agregarFavoritos()"
+                class="text-gray-600 hover:text-red-600 p-2 rounded-full hover:bg-gray-100"
+                title="Agregar a favoritos"
+              >
+                <i class="fas fa-heart"></i>
+              </button>
+              <button
+                (click)="compartirPropiedad()"
+                class="text-gray-600 hover:text-blue-600 p-2 rounded-full hover:bg-gray-100"
+                title="Compartir"
+              >
+                <i class="fas fa-share-alt"></i>
+              </button>
+            </div>
+
+            <div class="flex gap-2">
+              <button
+                [routerLink]="['/inmobiliaria/editar', propiedad.id_propiedad]"
+                class="text-blue-600 hover:text-blue-800 font-medium"
+              >
+                <i class="fas fa-edit mr-1"></i> Editar
+              </button>
+              <button
+                [routerLink]="['/inmobiliaria/propiedades']"
+                class="text-gray-600 hover:text-gray-800 font-medium"
+              >
+                <i class="fas fa-arrow-left mr-1"></i> Volver
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Información detallada en columnas -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Detalles técnicos -->
+      <div class="bg-white rounded-xl shadow-md p-6">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">Detalles Técnicos</h3>
+        <div class="space-y-3">
+          <div class="flex justify-between py-2 border-b border-gray-100">
+            <span class="text-gray-600">Tipo de propiedad</span>
+            <span class="font-medium capitalize">{{ propiedad.tipo }}</span>
+          </div>
+          <div class="flex justify-between py-2 border-b border-gray-100">
+            <span class="text-gray-600">Antigüedad</span>
+            <span class="font-medium">{{ caracteristicas.antiguedad }}</span>
+          </div>
+          <div class="flex justify-between py-2 border-b border-gray-100">
+            <span class="text-gray-600">Niveles</span>
+            <span class="font-medium">{{ caracteristicas.pisos }} pisos</span>
+          </div>
+          <div class="flex justify-between py-2">
+            <span class="text-gray-600">ID Propiedad</span>
+            <span class="font-mono font-medium">#{{ propiedad.id_propiedad }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Características adicionales -->
+      <div class="bg-white rounded-xl shadow-md p-6">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">Características</h3>
+        <div class="space-y-2">
+          <div class="flex items-center text-gray-600">
+            <i class="fas fa-check text-green-500 mr-2"></i>
+            <span>Sistema de seguridad</span>
+          </div>
+          <div class="flex items-center text-gray-600">
+            <i class="fas fa-check text-green-500 mr-2"></i>
+            <span>Estacionamiento cubierto</span>
+          </div>
+          <div class="flex items-center text-gray-600">
+            <i class="fas fa-check text-green-500 mr-2"></i>
+            <span>Jardín y áreas verdes</span>
+          </div>
+          <div class="flex items-center text-gray-600">
+            <i class="fas fa-check text-green-500 mr-2"></i>
+            <span>Cocina equipada</span>
+          </div>
+          <div class="flex items-center text-gray-600">
+            <i class="fas fa-check text-green-500 mr-2"></i>
+            <span>Climatización central</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ubicación y contacto -->
+      <div class="bg-white rounded-xl shadow-md p-6">
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">Ubicación & Contacto</h3>
+        <div class="space-y-4">
+          <div>
+            <h4 class="font-medium text-gray-700 mb-2">Dirección exacta</h4>
+            <p class="text-gray-600">{{ propiedad.direccion }}</p>
+            <p class="text-gray-600">{{ propiedad.ciudad }}</p>
+          </div>
+          
+          <div>
+            <h4 class="font-medium text-gray-700 mb-2">Horarios de visita</h4>
+            <p class="text-gray-600">Lunes a Viernes: 9:00 AM - 6:00 PM</p>
+            <p class="text-gray-600">Sábados: 10:00 AM - 2:00 PM</p>
+          </div>
+          
+          <button
+            [routerLink]="['/contacto']"
+            class="w-full bg-purple-600 hover:bg-purple-700 text-white 
+                   font-medium py-2 px-4 rounded-lg transition-colors"
+          >
+            <i class="fas fa-calendar-check mr-2"></i>
+            Solicitar cita
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

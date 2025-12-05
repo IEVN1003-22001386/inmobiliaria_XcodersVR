@@ -1,0 +1,115 @@
+<div class="bg-white border border-gray-200 rounded-lg shadow-md p-6">
+  <!-- Card Header - IGUAL que en alumnos -->
+  <div class="flex flex-col md:flex-row justify-between items-center mb-4">
+    <!-- Botón Agregar - Mismo estilo -->
+    <button
+      type="button"
+      [routerLink]="['/inmobiliaria/agregar']"
+      class="flex items-center gap-2 text-white bg-blue-700 hover:bg-blue-800 
+             focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm 
+             px-5 py-2.5 dark:bg-blue-600 dark:hover:bg-blue-700"
+    >
+      <svg class="w-6 h-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M12 4v16m8-8H4" />
+      </svg>
+      Agregar Propiedad
+    </button>
+
+    <h2 class="text-xl font-semibold mt-4 md:mt-0">Lista de Propiedades</h2>
+  </div>
+
+  <!-- Filtro - IGUAL que en alumnos -->
+  <div class="mb-4">
+    <div class="flex items-center gap-4">
+      <span class="font-medium">Filtrar por título:</span>
+      
+      <!-- Input igual -->
+      <input
+        [(ngModel)]="listFilter"
+        type="text"
+        name="filter"
+        class="block w-full md:w-1/2 text-sm border border-gray-300 
+               rounded-lg p-2.5 focus:ring-blue-500 focus:border-blue-500"
+        placeholder="Escribe para filtrar..."
+      />
+    </div>
+    
+    <p class="mt-3 text-md font-medium">Filtro activo: {{ listFilter || 'Ninguno' }}</p>
+  </div>
+
+  <!-- Tabla - ESTRUCTURA IGUAL que en alumnos -->
+  <div class="overflow-x-auto shadow-sm sm:rounded-lg">
+    <table *ngIf="dataSource.propiedades?.length" class="w-full text-sm text-left text-gray-700">
+      <thead class="text-xs uppercase bg-gray-800 text-white">
+        <tr>
+          <th class="px-4 py-3">ID</th>
+          <th class="px-4 py-3">Título</th>
+          <th class="px-4 py-3">Precio</th>
+          <th class="px-4 py-3">Ciudad</th>
+          <th class="px-4 py-3">Tipo</th>
+          <th class="px-4 py-3">Estado</th>
+          <th class="px-4 py-3">Editar</th>
+          <th class="px-4 py-3">Eliminar</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <!-- *ngFor con el pipe IGUAL que en alumnos -->
+        <tr
+          class="bg-white border-b hover:bg-gray-50"
+          *ngFor="let propiedad of dataSource.propiedades | propiedadesFilter : listFilter"
+        >
+          <!-- Celdas IGUALES en estructura -->
+          <td class="px-4 py-3">{{ propiedad.id_propiedad }}</td>
+          <td class="px-4 py-3">{{ propiedad.titulo | uppercase }}</td>
+          <td class="px-4 py-3">{{ propiedad.precio | currency:'MXN':'symbol':'1.0-0' }}</td>
+          <td class="px-4 py-3">{{ propiedad.ciudad }}</td>
+          <td class="px-4 py-3">{{ propiedad.tipo }}</td>
+          <td class="px-4 py-3">
+            <span [class]="getEstadoClass(propiedad.estado)">
+              {{ propiedad.estado }}
+            </span>
+          </td>
+
+          <!-- Botón Editar - Mismo estilo -->
+          <td class="px-4 py-3">
+            <button
+              [routerLink]="['/inmobiliaria/editar', propiedad.id_propiedad]"
+              class="flex items-center gap-2 text-white bg-green-700 hover:bg-green-800
+                     focus:ring-4 focus:ring-green-300 font-medium rounded-lg text-sm
+                     px-4 py-2.5"
+            >
+              <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 18 20">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 4H1m3 4H1m3 4H1m3 4H1m6.071.286a3.429 3.429 0 1 1 6.858 0M4 1h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1Zm9 6.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+              </svg>
+              Editar
+            </button>
+          </td>
+
+          <!-- Botón Eliminar - Mismo estilo -->
+          <td class="px-4 py-3">
+            <button
+              [routerLink]="['/inmobiliaria/eliminar', propiedad.id_propiedad]"
+              class="flex items-center gap-2 text-white bg-red-700 hover:bg-red-800
+                     focus:ring-4 focus:ring-red-300 font-medium rounded-lg text-sm
+                     px-4 py-2.5"
+            >
+              <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 15v3c0 .5523.44772 1 1 1h16c.5523 0 1-.4477 1-1v-3M3 15V6c0-.55228.44772-1 1-1h16c.5523 0 1 .44772 1 1v9M3 15h18M8 15v4m4-4v4m4-4v4m-5.5061-7.4939L12 10m0 0 1.5061-1.50614M12 10l1.5061 1.5061M12 10l-1.5061-1.50614"/>
+              </svg>
+              Eliminar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Mensaje si no hay datos - Similar -->
+    <div *ngIf="!dataSource.propiedades?.length" class="text-center py-8">
+      <p class="text-gray-500">No hay propiedades registradas.</p>
+    </div>
+  </div>
+</div>

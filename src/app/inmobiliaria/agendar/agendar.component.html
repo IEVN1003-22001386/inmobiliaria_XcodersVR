@@ -1,0 +1,261 @@
+<div class="min-h-screen bg-gray-50 py-8">
+  <div class="max-w-6xl mx-auto px-4">
+    
+    <!-- Encabezado -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-800">Agendar Demostración VR</h1>
+      <p class="text-gray-600 mt-2">Programe una visita virtual o presencial para esta propiedad</p>
+    </div>
+
+    <div class="flex flex-col lg:flex-row gap-8">
+      <!-- Panel izquierdo: Información de la propiedad -->
+      <div class="lg:w-2/5">
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden sticky top-4">
+          <!-- Encabezado VR -->
+          <div class="bg-green-600 text-white px-6 py-4">
+            <div class="flex items-center">
+              <i class="fas fa-vr-cardboard mr-3 text-xl"></i>
+              <div>
+                <h3 class="font-bold text-lg">Tour de Realidad Virtual</h3>
+                <p class="text-sm opacity-90">Experiencia inmersiva 360°</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Información de la propiedad -->
+          <div class="p-6">
+            <!-- Imagen -->
+            <div class="mb-4">
+              <div class="rounded-lg overflow-hidden">
+                <img 
+                  [src]="propiedad.imagen || 'https://via.placeholder.com/400x300/cccccc/666666?text=Propiedad'" 
+                  [alt]="propiedad.titulo"
+                  class="w-full h-48 object-cover"
+                />
+              </div>
+            </div>
+
+            <!-- Título y precio -->
+            <div class="mb-4">
+              <h3 class="text-xl font-bold text-gray-800 mb-1">{{ propiedad.titulo }}</h3>
+              <p class="text-gray-600 mb-2">
+                <i class="fas fa-map-marker-alt mr-1"></i>
+                {{ propiedad.ciudad }}
+              </p>
+              <p class="text-2xl font-bold text-green-600">
+                {{ formatPrice(propiedad.precio) }}
+              </p>
+            </div>
+
+            <!-- Características -->
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center text-gray-700">
+                <i class="fas fa-home text-blue-500 mr-3 w-5"></i>
+                <span class="font-medium capitalize">{{ propiedad.tipo }}</span>
+              </div>
+              <div class="flex items-center text-gray-700">
+                <i class="fas fa-ruler-combined text-green-500 mr-3 w-5"></i>
+                <span>{{ propiedad.direccion }}</span>
+              </div>
+              <div class="flex items-center text-gray-700">
+                <i class="fas fa-info-circle text-purple-500 mr-3 w-5"></i>
+                <span class="capitalize">{{ propiedad.estado }}</span>
+              </div>
+            </div>
+
+            <!-- Descripción breve -->
+            <div class="pt-4 border-t border-gray-200">
+              <h4 class="font-semibold text-gray-800 mb-2">Descripción</h4>
+              <p class="text-gray-600 text-sm">
+                {{ (propiedad.descripcion || 'Propiedad en excelente ubicación') | slice:0:150 }}...
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel derecho: Formulario de agendamiento -->
+      <div class="lg:w-3/5">
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+          <h2 class="text-2xl font-bold text-gray-800 mb-6">Información de Contacto</h2>
+          
+          <form (ngSubmit)="enviarCita()">
+            <!-- Nombre completo -->
+            <div class="mb-6">
+              <label class="block text-gray-700 text-sm font-bold mb-2">
+                Nombre completo *
+              </label>
+              <input
+                type="text"
+                [(ngModel)]="citaData.nombreCompleto"
+                name="nombreCompleto"
+                class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                placeholder="Ingrese su nombre completo"
+                required
+              >
+            </div>
+
+            <!-- Correo electrónico -->
+            <div class="mb-6">
+              <label class="block text-gray-700 text-sm font-bold mb-2">
+                Correo electrónico *
+              </label>
+              <input
+                type="email"
+                [(ngModel)]="citaData.correoElectronico"
+                name="correoElectronico"
+                class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                placeholder="ejemplo@correo.com"
+                required
+              >
+            </div>
+
+            <!-- Teléfono -->
+            <div class="mb-6">
+              <label class="block text-gray-700 text-sm font-bold mb-2">
+                Teléfono
+              </label>
+              <input
+                type="tel"
+                [(ngModel)]="citaData.telefono"
+                name="telefono"
+                class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                placeholder="(555) 123-4567"
+              >
+              <p class="text-sm text-gray-500 mt-1">Opcional, pero recomendado para contacto rápido</p>
+            </div>
+
+            <!-- Fecha y hora -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+              <div>
+                <label class="block text-gray-700 text-sm font-bold mb-2">
+                  Fecha de demostración *
+                </label>
+                <div class="relative">
+                  <input
+                    type="date"
+                    [(ngModel)]="citaData.fechaDemostracion"
+                    name="fechaDemostracion"
+                    class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    required
+                    [min]="citaData.fechaDemostracion"
+                  >
+                  <i class="fas fa-calendar-alt absolute right-3 top-3 text-gray-400"></i>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-gray-700 text-sm font-bold mb-2">
+                  Hora de demostración *
+                </label>
+                <select
+                  [(ngModel)]="citaData.horaDemostracion"
+                  name="horaDemostracion"
+                  class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  required
+                >
+                  <option value="" disabled selected>Seleccionar hora</option>
+                  <option *ngFor="let hora of horariosDisponibles" [value]="hora">
+                    {{ hora }}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Notas adicionales -->
+            <div class="mb-6">
+              <label class="block text-gray-700 text-sm font-bold mb-2">
+                Notas adicionales
+              </label>
+              <textarea
+                [(ngModel)]="citaData.notasAdicionales"
+                name="notasAdicionales"
+                rows="4"
+                class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                placeholder="Especifique preferencias, preguntas o información adicional..."
+              ></textarea>
+              <p class="text-sm text-gray-500 mt-1">
+                Ej: "Preferiría tour en la mañana", "¿Hay estacionamiento?", etc.
+              </p>
+            </div>
+
+            <!-- Términos y condiciones -->
+            <div class="mb-8">
+              <div class="flex items-start">
+                <input
+                  type="checkbox"
+                  [(ngModel)]="citaData.aceptoTerminos"
+                  name="aceptoTerminos"
+                  id="aceptoTerminos"
+                  class="mt-1 mr-3"
+                  required
+                >
+                <label for="aceptoTerminos" class="text-gray-700">
+                  Acepto los 
+                  <a href="#" class="text-blue-600 hover:text-blue-800 font-medium">
+                    términos y condiciones
+                  </a>
+                  * y autorizo el contacto para coordinar la demostración.
+                </label>
+              </div>
+            </div>
+
+            <!-- Botones -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-6 border-t border-gray-200">
+              <button
+                type="submit"
+                class="flex-1 bg-green-600 hover:bg-green-700 text-white 
+                       font-medium py-3 px-6 rounded-lg flex items-center justify-center"
+              >
+                <i class="fas fa-calendar-check mr-2"></i>
+                Confirmar Cita
+              </button>
+              
+              <button
+                type="button"
+                (click)="cancelar()"
+                class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 
+                       font-medium py-3 px-6 rounded-lg flex items-center justify-center"
+              >
+                <i class="fas fa-times mr-2"></i>
+                Cancelar
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Información adicional -->
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-6">
+          <div class="flex items-start">
+            <i class="fas fa-info-circle text-blue-600 text-xl mr-3 mt-1"></i>
+            <div>
+              <h3 class="font-bold text-blue-800 mb-2">¿Qué incluye la demostración VR?</h3>
+              <ul class="text-blue-700 space-y-2">
+                <li class="flex items-start">
+                  <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                  <span>Recorrido virtual 360° por toda la propiedad</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                  <span>Explicación detallada de cada espacio</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                  <span>Posibilidad de hacer preguntas en tiempo real</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-check text-green-500 mr-2 mt-1"></i>
+                  <span>Recibirá un enlace para revisar el tour después</span>
+                </li>
+              </ul>
+              <p class="mt-4 text-blue-800 font-medium">
+                <i class="fas fa-clock mr-2"></i>
+                Duración aproximada: 30-45 minutos
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

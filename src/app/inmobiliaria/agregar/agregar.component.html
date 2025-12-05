@@ -1,0 +1,208 @@
+<div class="min-h-screen bg-gray-50 py-8">
+  <div class="max-w-3xl mx-auto px-4">
+    
+    <!-- Encabezado -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-800">Agregar Nueva Propiedad</h1>
+      <p class="text-gray-600 mt-2">Complete el formulario para registrar una nueva propiedad</p>
+    </div>
+
+    <!-- Formulario -->
+    <form [formGroup]="formGroup" (ngSubmit)="onSubmit()" class="bg-white rounded-xl shadow-lg p-6">
+      
+      <!-- Título -->
+      <div class="mb-6">
+        <label class="block text-gray-700 text-sm font-bold mb-2">
+          Título de la propiedad *
+        </label>
+        <input
+          type="text"
+          formControlName="titulo"
+          class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          placeholder="Ej: Casa moderna en zona residencial"
+        >
+        <div *ngIf="formGroup.get('titulo')?.invalid && formGroup.get('titulo')?.touched" 
+             class="text-red-500 text-sm mt-1">
+          <span *ngIf="formGroup.get('titulo')?.errors?.['required']">El título es requerido</span>
+          <span *ngIf="formGroup.get('titulo')?.errors?.['minlength']">Mínimo 3 caracteres</span>
+        </div>
+      </div>
+
+      <!-- Descripción -->
+      <div class="mb-6">
+        <label class="block text-gray-700 text-sm font-bold mb-2">
+          Descripción
+        </label>
+        <textarea
+          formControlName="descripcion"
+          rows="4"
+          class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          placeholder="Describa la propiedad..."
+        ></textarea>
+      </div>
+
+      <!-- Precio -->
+      <div class="mb-6">
+        <label class="block text-gray-700 text-sm font-bold mb-2">
+          Precio (MXN) *
+        </label>
+        <div class="relative">
+          <span class="absolute left-3 top-3 text-gray-500">$</span>
+          <input
+            type="number"
+            formControlName="precio"
+            class="w-full pl-8 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            placeholder="0.00"
+            min="0"
+            step="1000"
+          >
+        </div>
+        <div *ngIf="formGroup.get('precio')?.invalid && formGroup.get('precio')?.touched" 
+             class="text-red-500 text-sm mt-1">
+          <span *ngIf="formGroup.get('precio')?.errors?.['required']">El precio es requerido</span>
+          <span *ngIf="formGroup.get('precio')?.errors?.['min']">El precio debe ser mayor a 0</span>
+        </div>
+      </div>
+
+      <!-- Dirección y Ciudad (en línea) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div>
+          <label class="block text-gray-700 text-sm font-bold mb-2">
+            Dirección
+          </label>
+          <input
+            type="text"
+            formControlName="direccion"
+            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            placeholder="Calle y número"
+          >
+        </div>
+        
+        <div>
+          <label class="block text-gray-700 text-sm font-bold mb-2">
+            Ciudad *
+          </label>
+          <input
+            type="text"
+            formControlName="ciudad"
+            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            placeholder="Ej: León"
+          >
+          <div *ngIf="formGroup.get('ciudad')?.invalid && formGroup.get('ciudad')?.touched" 
+               class="text-red-500 text-sm mt-1">
+            <span *ngIf="formGroup.get('ciudad')?.errors?.['required']">La ciudad es requerida</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tipo y Estado (en línea) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div>
+          <label class="block text-gray-700 text-sm font-bold mb-2">
+            Tipo de propiedad *
+          </label>
+          <select
+            formControlName="tipo"
+            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          >
+            <option value="casa">Casa</option>
+            <option value="departamento">Departamento</option>
+            <option value="terreno">Terreno</option>
+            <option value="oficina">Oficina</option>
+            <option value="local">Local comercial</option>
+          </select>
+          <div *ngIf="formGroup.get('tipo')?.invalid && formGroup.get('tipo')?.touched" 
+               class="text-red-500 text-sm mt-1">
+            <span *ngIf="formGroup.get('tipo')?.errors?.['required']">El tipo es requerido</span>
+          </div>
+        </div>
+        
+        <div>
+          <label class="block text-gray-700 text-sm font-bold mb-2">
+            Estado inicial
+          </label>
+          <select
+            formControlName="estado"
+            class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          >
+            <option value="disponible">Disponible</option>
+            <option value="rentada">En renta</option>
+            <option value="inactiva">Inactiva</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- URL de imagen -->
+      <div class="mb-8">
+        <label class="block text-gray-700 text-sm font-bold mb-2">
+          URL de la imagen
+        </label>
+        <input
+          type="text"
+          formControlName="imagen"
+          class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+          placeholder="https://ejemplo.com/imagen.jpg"
+        >
+        <p class="text-sm text-gray-500 mt-2">
+          Puede dejar este campo vacío para usar una imagen por defecto
+        </p>
+        
+        <!-- Vista previa de imagen -->
+        <div *ngIf="formGroup.get('imagen')?.value" class="mt-4">
+          <p class="text-sm text-gray-700 mb-2">Vista previa:</p>
+          <img 
+            [src]="formGroup.get('imagen')?.value" 
+            alt="Vista previa"
+            class="w-32 h-32 object-cover rounded-lg border border-gray-300"
+            onerror="this.src='https://via.placeholder.com/150/cccccc/666666?text=Error+Imagen'"
+          >
+        </div>
+      </div>
+
+      <!-- Botones - IGUALES en estilo a alumnos -->
+      <div class="flex flex-col sm:flex-row gap-3 pt-6 border-t border-gray-200">
+        <button
+          type="submit"
+          [disabled]="formGroup.invalid"
+          class="flex-1 bg-green-600 hover:bg-green-700 text-white 
+                 font-medium py-3 px-6 rounded-lg focus:ring-4 focus:ring-green-300
+                 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <i class="fas fa-save mr-2"></i>
+          Guardar Propiedad
+        </button>
+        
+        <button
+          type="button"
+          (click)="resetForm()"
+          class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 
+                 font-medium py-3 px-6 rounded-lg"
+        >
+          <i class="fas fa-redo mr-2"></i>
+          Limpiar
+        </button>
+        
+        <button
+          type="button"
+          [routerLink]="['/inmobiliaria/propiedades']"
+          class="flex-1 bg-blue-600 hover:bg-blue-700 text-white 
+                 font-medium py-3 px-6 rounded-lg"
+        >
+          <i class="fas fa-times mr-2"></i>
+          Cancelar
+        </button>
+      </div>
+
+      <!-- Mensaje de validación -->
+      <div *ngIf="formGroup.invalid && formGroup.touched" 
+           class="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+        <div class="flex items-center">
+          <i class="fas fa-exclamation-triangle text-yellow-600 mr-3"></i>
+          <p class="text-yellow-800">
+            Por favor, complete todos los campos requeridos (*) correctamente.
+          </p>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
