@@ -1,0 +1,223 @@
+/* ------------------------------------------------------------------- */
+/* Estilos Globales y de la Aplicación Mockup */
+/* ------------------------------------------------------------------- */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-mockup {
+    background-color: #ffffff;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Encabezado verde */
+.app-header {
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px 30px;
+    font-size: 1.5em;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    margin-left: 20px;
+}
+
+.menu-icon {
+    font-size: 1.8em;
+    cursor: pointer;
+    padding-right: 20px;
+}
+
+/* Contenido principal que apila los formularios */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 20px; 
+    gap: 40px; /* Espacio entre los dos formularios */
+}
+
+/* Contenedor blanco para cada formulario (Card) */
+.form-card {
+    background-color: #ffffff;
+    padding: 40px 60px;
+    width: 90%;
+    max-width: 900px; /* Ancho máximo para el formulario de contacto */
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Estilos Generales de Campos --- */
+h2 {
+    color: #333;
+    font-size: 1.5em;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+.description {
+    color: #666;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    color: #555;
+    font-size: 0.95em;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 1em;
+    background-color: #f9f9f9;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.input-with-icon input {
+    padding-right: 35px;
+    margin-bottom: 0;
+}
+
+.input-with-icon .icon {
+    position: absolute;
+    right: 12px;
+    color: #888;
+    pointer-events: none;
+}
+
+/* --- Formulario de CONTACTO (Doble Columna) --- */
+.form-contact form {
+    display: flex;
+    justify-content: space-between;
+    gap: 80px;
+}
+
+.form-contact .form-left {
+    flex: 1;
+    max-width: 350px;
+}
+
+.form-contact .form-right {
+    flex: 1;
+    max-width: 350px;
+    padding-top: 100px; /* Alineación del botón de confirmar cita */
+}
+
+/* Elementos del lado derecho del Formulario de Contacto */
+.terms-acceptance-box {
+    padding: 20px;
+    border: 1px solid #eee; 
+    border-radius: 4px;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.terms-acceptance {
+    display: flex;
+    align-items: center;
+}
+
+.terms-acceptance input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 10px;
+}
+
+.terms-acceptance label {
+    margin: 0;
+    font-size: 0.95em;
+    color: #333;
+}
+
+.terms-acceptance a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.confirm-button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s;
+    width: 100%;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.confirm-button:hover {
+    background-color: #437c51;
+}
+
+/* --- Formulario de MENSAJE (Una Columna) --- */
+.form-message {
+    max-width: 600px; /* Ancho más ajustado para este formulario */
+}
+
+.msg-button {
+    margin-top: 30px;
+    max-width: 250px; /* Botón más pequeño y centrado para el formulario de mensaje */
+}
+
+/* Media Query para responsividad (tabletas y móviles) */
+@media (max-width: 850px) {
+    .form-card {
+        padding: 20px 30px;
+    }
+    
+    .form-contact form {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .form-contact .form-left, .form-contact .form-right {
+        max-width: 100%;
+    }
+
+    .form-contact .form-right {
+        padding-top: 0;
+    }
+}

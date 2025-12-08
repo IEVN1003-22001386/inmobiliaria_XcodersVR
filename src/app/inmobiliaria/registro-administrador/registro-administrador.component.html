@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Cuenta - Administrador</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Estilos Generales */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px 0;
+        }
+
+        .form-container {
+            width: 90%;
+            max-width: 400px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        /* Estilos del Encabezado (Header) */
+        .header {
+            background-color: #4CAF50; /* Verde brillante */
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header-title {
+            margin: 0;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .header-subtitle {
+            margin: 5px 0 0;
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        /* Estilos del Contenido del Formulario */
+        .form-content {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        /* Estilos del Campo de Entrada */
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 10px;
+            background-color: #fff;
+            transition: border-color 0.3s;
+        }
+
+        .input-wrapper i {
+            color: #999;
+            margin-right: 10px;
+            font-size: 1.1em;
+        }
+
+        .input-wrapper input {
+            flex-grow: 1;
+            border: none;
+            outline: none;
+            font-size: 1em;
+            padding: 0;
+            background: transparent;
+        }
+
+        /* Estilo para el campo de Correo Electrónico */
+        .input-highlighted {
+            background-color: #e0f7fa; /* Fondo azul muy claro */
+            border-color: #00bcd4; /* Borde de un color de enfoque */
+        }
+
+        .input-highlighted i {
+            color: #00bcd4; /* Icono del color de enfoque */
+        }
+
+        .input-wrapper input.highlighted-input {
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Estilo para el ícono de mostrar contraseña */
+        .show-password-icon {
+            margin-left: 10px;
+            margin-right: 0 !important;
+            cursor: pointer;
+            color: #999;
+        }
+
+        /* Estilo para el texto de ayuda */
+        .input-hint {
+            margin-top: 5px;
+            font-size: 0.8em;
+            color: #666;
+            padding-left: 5px;
+        }
+
+        /* Para navegadores que mantienen el color de fondo en readonly/disabled */
+        input[readonly] {
+            background-color: transparent !important;
+        }
+
+        /* Estilo del Botón de Registro */
+        .register-button {
+            width: 100%;
+            padding: 15px;
+            background-color: #4CAF50; /* Verde */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 10px; /* Espacio arriba del botón */
+            transition: background-color 0.3s;
+        }
+
+        .register-button:hover {
+            background-color: #45a049; /* Verde un poco más oscuro al pasar el ratón */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <header class="header">
+            <h1 class="header-title">Crear Cuenta - Administrador</h1>
+            <p class="header-subtitle">Completa el formulario para registrarte</p>
+        </header>
+
+        <main class="form-content">
+            <div class="form-group">
+                <label for="nombre-completo">Nombre Completo</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="nombre-completo" placeholder="">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="correo-electronico">Correo Electrónico</label>
+                <div class="input-wrapper input-highlighted">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="correo-electronico" value="admin" class="highlighted-input">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="contrasena">Contraseña</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="contrasena" value="********" readonly>
+                    <i class="fas fa-eye show-password-icon"></i>
+                </div>
+                <p class="input-hint">Mínimo 8 caracteres</p>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmar-contrasena">Confirmar Contraseña</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="confirmar-contrasena" placeholder="">
+                    <i class="fas fa-eye show-password-icon"></i>
+                </div>
+            </div>
+            
+            <button type="submit" class="register-button">Registrarme</button>
+        </main>
+    </div>
+
+</body>
+</html>

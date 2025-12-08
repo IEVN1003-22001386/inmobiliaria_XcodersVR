@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formularios Combinados</title>
+    <link rel="stylesheet" href="contacto-comentarios.component.css">
+</head>
+<body>
+
+    <div class="app-mockup">
+        <header class="app-header">
+            <span class="logo">XcoderVR</span>
+            <span class="menu-icon">☰</span>
+        </header>
+
+        <div class="main-content">
+            
+            <div class="form-card form-contact">
+                <h2>Información de Contacto</h2>
+                
+                <form action="#" method="POST">
+                    <div class="form-left">
+                        <label for="nombre">Nombre Completo</label>
+                        <input type="text" id="nombre" name="nombre" required>
+
+                        <label for="correo">Correo Electrónico</label>
+                        <input type="email" id="correo" name="correo" required>
+
+                        <label for="telefono_contacto">Teléfono</label>
+                        <input type="tel" id="telefono_contacto" name="telefono_contacto" required>
+
+                        <label for="fecha">Fecha de Demostración</label>
+                        <div class="input-with-icon">
+                            <input type="text" id="fecha" name="fecha" placeholder="dd / mm / aaaa" required>
+                            <span class="icon">📅</span>
+                        </div>
+                        
+                        <label for="hora">Hora de Demostración</label>
+                        <select id="hora" name="hora" required>
+                            <option value="" disabled selected>Seleccionar hora</option>
+                            <option value="09:00">09:00</option>
+                        </select>
+
+                        <label for="notas">Notas Adicionales</label>
+                        <textarea id="notas" name="notas" rows="4"></textarea>
+                    </div>
+                    
+                    <div class="form-right">
+                        <div class="terms-acceptance-box">
+                            <div class="terms-acceptance">
+                                <input type="checkbox" id="acepto" name="acepto" required>
+                                <label for="acepto">Acepto los <a href="#">términos y condiciones</a></label>
+                            </div>
+                            
+                            <button type="submit" class="confirm-button">
+                                <span class="icon">🗓️</span> Confirmar Cita
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+
+            <div class="form-card form-message">
+                <h2>Envíanos un Mensaje</h2>
+                <p class="description">Completa el siguiente formulario y nuestro equipo de XcodersVR se pondrá en contacto contigo a la brevedad.</p>
+
+                <form action="#" method="POST">
+                    <label for="msg_nombre">Nombre completo</label>
+                    <input type="text" id="msg_nombre" name="msg_nombre" required>
+
+                    <label for="msg_correo">Correo electrónico</label>
+                    <input type="email" id="msg_correo" name="msg_correo" required>
+
+                    <label for="msg_telefono">Teléfono (opcional)</label>
+                    <input type="tel" id="msg_telefono" name="msg_telefono">
+
+                    <label for="msg_consulta">Describe tu consulta o problema...</label>
+                    <textarea id="msg_consulta" name="msg_consulta" rows="7" required></textarea>
+                    
+                    <button type="submit" class="confirm-button msg-button">
+                        Enviar Mensaje
+                    </button>
+                </form>
+            </div>
+            
+
+        </div>
+    </div>
+
+</body>
+</html>
