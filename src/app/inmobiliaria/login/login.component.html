@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -135,11 +136,11 @@
 
         <main class="form-content">
             <div class="form-group">
-                <input type="text" id="username" value="Admin" class="input-highlighted-user">
+                <input type="text" id="username" name="nombre" [(ngModel)]="nombre" value="Admin" class="input-highlighted-user">
             </div>
 
             <div class="form-group">
-                <input type="password" id="password" value="********" class="input-highlighted-user">
+                <input type="password" id="password" name="contrasena" [(ngModel)]="contrasena" value="********" class="input-highlighted-user">
             </div>
             
             <div class="remember-session">
@@ -147,10 +148,10 @@
                 <label for="remember">Recordar Sesión</label>
             </div>
             
-            <button type="submit" class="login-button">Iniciar Sesión</button>
+            <button type="submit" (click)="iniciarSesion()" class="login-button">Iniciar Sesión</button>
             
             <div class="register-link-container">
-                <p>¿No tienes una cuenta? <a href="#">Regístrate aquí</a></p>
+                <p>¿No tienes una cuenta? <a [routerLink]="['/inmobiliaria/registro']">Regístrate aquí</a></p>
             </div>
         </main>
     </div>

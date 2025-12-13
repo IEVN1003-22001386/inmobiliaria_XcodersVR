@@ -2,11 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { InmobiliariaService } from '../inmobiliaria.service';
+import { NavbarComponent } from '../../navbar/navbar.component';
 
 @Component({
   selector: 'app-dashboard-admin',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, NavbarComponent],
   templateUrl: './dashboard-admin.component.html',
   styleUrls: ['./dashboard-admin.component.css']
 })
@@ -18,6 +19,8 @@ export default class DashboardAdminComponent implements OnInit {
     clientes: 0,
     citasHoy: 0
   };
+
+   dataSource: any = []; 
 
   // Propiedades recientes (simuladas)
   propiedadesRecientes = [
@@ -65,6 +68,7 @@ export default class DashboardAdminComponent implements OnInit {
     this.cargarEstadisticas();
     this.cargarPropiedadesRecientes();
     this.cargarCitasRecientes();
+    // this.getPropiedades();
   }
 
   // Métodos para cargar datos (simulados por ahora)
@@ -112,5 +116,21 @@ export default class DashboardAdminComponent implements OnInit {
       case 'vr': return 'bg-purple-100 text-purple-800';
       default: return 'bg-gray-100 text-gray-800';
     }
+  }
+
+
+  getPropiedades():void{
+    this.inmobiliariaService.getPropiedades().subscribe({
+      next: (response: any) => {
+        console.log('Respuesta:', response);
+        // CORRECCIÓN: Asegurar que dataSource tenga la propiedad 'propiedades'
+        if (response && response.exito) {
+          this.dataSource = { propiedades: response.propiedades };
+        } else {
+          this.dataSource = { propiedades: [] };
+        }
+      },
+      error: (error) => console.log('Error:', error)
+    });
   }
 }

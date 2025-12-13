@@ -68,6 +68,6 @@ export default class PerfilComponent implements OnInit {
 
   cerrarSesion(): void {
     // Simple redirección (igual que en alumnos)
-    this.router.navigate(['/auth/login']);
+    this.router.navigate(['/inmobiliaria/login']);
   }
 }

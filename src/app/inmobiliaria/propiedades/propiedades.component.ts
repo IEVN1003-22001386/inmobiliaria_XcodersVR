@@ -5,11 +5,12 @@ import { CommonModule } from '@angular/common';
 import { InmobiliariaService } from '../inmobiliaria.service';
 import { PropiedadesFilterPipe } from '../propiedades-filter.pipe';
 import { Propiedad } from '../propiedades';
+import { NavbarComponent } from '../../navbar/navbar.component';
 
 @Component({
   selector: 'app-propiedades',
   standalone: true,
-  imports: [RouterLink, FormsModule, CommonModule, PropiedadesFilterPipe],
+  imports: [RouterLink, FormsModule, CommonModule, PropiedadesFilterPipe, NavbarComponent],
   templateUrl: './propiedades.component.html',
   styleUrls: ['./propiedades.component.css']
 })

@@ -4,11 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { InmobiliariaService } from '../inmobiliaria.service';
 import { Propiedad } from '../propiedades';
+import { NavbarComponent } from '../../navbar/navbar.component';
 
 @Component({
   selector: 'app-agendar',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, NavbarComponent],
   templateUrl: './agendar.component.html',
   styleUrls: ['./agendar.component.css']
 })
@@ -40,6 +41,16 @@ export default class AgendarComponent implements OnInit {
     notasAdicionales: '',
     aceptoTerminos: false
   };
+
+  //Datos del formulario agendar cita de tour
+  // Variables enlazadas con ngModel:
+  id_propiedad: any;
+  nombreCliente: string = '';
+  email: string = '';
+  telefono: string = '';
+  notas: string = '';
+  fecha: string = '';
+  hora: string = '';
   
   // Horarios disponibles (simulados)
   horariosDisponibles = [
@@ -165,8 +176,8 @@ export default class AgendarComponent implements OnInit {
       return;
     }
     
-    console.log('Enviando cita:', this.citaData);
-    console.log('Para propiedad:', this.propiedad);
+    // console.log('Enviando cita:', this.citaData);
+    // console.log('Para propiedad:', this.propiedad);
     
     // Aquí iría la llamada al servicio para guardar la cita
     // this.inmobiliariaService.agendarCita({
@@ -184,13 +195,40 @@ export default class AgendarComponent implements OnInit {
     //     alert('Error al agendar la cita');
     //   }
     // });
-    
-    // Por ahora, simulamos el éxito
-    alert('¡Cita agendada exitosamente!\n\n' +
+
+    const datos = {
+      id_usuario: Number(localStorage.getItem('idUsuario')), 
+      id_propiedad: this.propiedad.id_propiedad,
+      nombreCliente: this.citaData.nombreCompleto,
+      email: this.citaData.correoElectronico,
+      telefono: this.citaData.telefono,
+      notas: this.citaData.notasAdicionales,
+      fecha: this.citaData.fechaDemostracion,
+      hora: this.citaData.horaDemostracion
+    }
+
+    this.inmobiliariaService.agendarCita(datos).subscribe(
+      (res: any) => {
+        console.log(res);
+
+        if (res.exito) {
+         // Por ahora, simulamos el éxito
+         alert('¡Cita agendada exitosamente!\n\n' +
           `Propiedad: ${this.propiedad.titulo}\n` +
           `Fecha: ${this.citaData.fechaDemostracion}\n` +
           `Hora: ${this.citaData.horaDemostracion}\n\n` +
           'Recibirá un correo de confirmación.');
+        } else {
+          alert(res.mensaje);
+        }
+      },
+      (error) => {
+        console.log(error);
+        alert('Error en la comunicación con el servidor');
+      }
+    );
+    
+    
     
     // Limpiar formulario
     this.citaData = {
@@ -205,7 +243,7 @@ export default class AgendarComponent implements OnInit {
     
     // Redirigir después de 2 segundos
     setTimeout(() => {
-      this.router.navigate(['/inmobiliaria/propiedades']);
+      this.router.navigate(['/inmobiliaria/citas-agendadas']);
     }, 2000);
   }
 

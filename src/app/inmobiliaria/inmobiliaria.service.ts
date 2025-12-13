@@ -2,7 +2,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Propiedad } from './propiedades';
+import { Cita, Propiedad, Usuario } from './propiedades';
+import { CitaAgendar, CitasAgendadas, Login, Usuarios } from './login-model';
 
 @Injectable({
   providedIn: 'root'
@@ -44,5 +45,23 @@ export class InmobiliariaService {
 
   public eliminarFavorito(favoritoId: number): Observable<any> {
     return this.http.delete(`${this.apiUrl}/favoritos/eliminar/${favoritoId}`);
+  }
+
+  //Usuarios CRUD
+  login(datos: Login) {
+    return this.http.post(`${this.apiUrl}/login`, datos);
+  }
+
+  registroUsuario(datos: Usuarios) {
+    return this.http.post(`${this.apiUrl}/registrar`, datos);
+  }
+
+  //Citas
+  agendarCita(datos: CitaAgendar) {
+    return this.http.post(`${this.apiUrl}/citas/agendar`, datos);
+  }
+
+  citasAgendadas(): Observable<CitasAgendadas[]> {
+    return this.http.get<CitasAgendadas[]>(`${this.apiUrl}/citas`);
   }
 }

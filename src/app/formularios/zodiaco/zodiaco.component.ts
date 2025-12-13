@@ -2,11 +2,12 @@ import { Component } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormControl } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Persona } from './persona';
+import { NavbarComponent } from '../../navbar/navbar.component';
 
 @Component({
   selector: 'app-zodiaco',
   standalone: true,
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule, CommonModule, NavbarComponent],
   templateUrl: './zodiaco.component.html',
   styleUrls: ['./zodiaco.component.css']
 }) 

@@ -2,6 +2,10 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
     {
+    path: '',
+    loadComponent: () => import('./inmobiliaria/login/login.component').then(m => m.default)
+  },
+    {
         path:'auth',
         loadChildren:()=>import('./auth/features/auth.routes').then((m) => m.default),
     },

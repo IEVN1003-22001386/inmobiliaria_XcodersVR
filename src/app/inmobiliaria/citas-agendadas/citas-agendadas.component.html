@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>XcodersVR - Citas Agendadas</title>
+  </head>
+  <body>
+    <!-- <app-navbar></app-navbar> -->
+    <div class="app-container">
+      <nav class="sidebar-nav">
+        <div class="app-logo">XcodersVR</div>
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a [routerLink]="['../dashboard-usuario']" class="nav-link"
+              >Inicio</a
+            >
+          </li>
+          <li class="nav-item">
+            <a [routerLink]="['../interaccion']" class="nav-link"
+              >Interacción</a
+            >
+          </li>
+          <li class="nav-item">
+            <a [routerLink]="['../citas-agendadas']" class="nav-link nav-active"
+              >Citas Agendadas</a
+            >
+          </li>
+          <li class="nav-item">
+            <a [routerLink]="['../recorridos-hechos']" class="nav-link"
+              >Recorridos Hechos</a
+            >
+          </li>
+          <li class="nav-item">
+            <a [routerLink]="['../compartidos']" class="nav-link"
+              >Compartidos</a
+            >
+          </li>
+          <li class="nav-item">
+            <a [routerLink]="['../favoritos']" class="nav-link">♥ Favoritos</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="main-content-area">
+        <main class="content">
+          <h1 class="section-title">Gestión de Citas</h1>
+
+          <!--<button class="btn-primary" style="margin-bottom: 20px;">🗓️ Agendar Nueva Cita</button>-->
+
+          <h2 class="subtitle">Próximas Citas</h2>
+          <table class="citas-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Email</th>
+                <th>Teléfono</th>
+                <th>Notas</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let cita of citasAgendadas">
+                <td>{{ cita.id_cita }}</td>
+                <td>{{ cita.nombreCliente }}</td>
+                <td>{{ cita.email }}</td>
+                <td>{{ cita.telefono }}</td>
+                <td>{{ cita.notas }}</td>
+                <td>{{ cita.fecha || "-" }}</td>
+                <td>{{ cita.hora }}</td>
+                <td>{{ cita.estado }}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2 class="subtitle" style="margin-top: 30px">Historial de Citas</h2>
+          <!-- <div class="card"><p>Filtros y lista de citas pasadas.</p></div> -->
+           <table class="citas-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Email</th>
+                <th>Teléfono</th>
+                <th>Notas</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let citah of historialCitas">
+                <td>{{ citah.id_cita }}</td>
+                <td>{{ citah.nombreCliente }}</td>
+                <td>{{ citah.email }}</td>
+                <td>{{ citah.telefono }}</td>
+                <td>{{ citah.notas }}</td>
+                <td>{{ citah.fecha || "-" }}</td>
+                <td>{{ citah.hora }}</td>
+                <td>{{ citah.estado }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

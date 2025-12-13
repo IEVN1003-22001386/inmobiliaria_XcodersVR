@@ -1,4 +1,6 @@
+ <!-- <app-navbar></app-navbar> -->
 <div class="bg-white border border-gray-200 rounded-lg shadow-md p-6">
+ 
   <!-- Card Header - IGUAL que en alumnos -->
   <div class="flex flex-col md:flex-row justify-between items-center mb-4">
     <!-- Botón Agregar - Mismo estilo -->
@@ -49,6 +51,8 @@
           <th class="px-4 py-3">Ciudad</th>
           <th class="px-4 py-3">Tipo</th>
           <th class="px-4 py-3">Estado</th>
+          <!-- <th class="px-4 py-3">Imagen</th> -->
+          <th class="px-4 py-3">Detalle</th>
           <th class="px-4 py-3">Editar</th>
           <th class="px-4 py-3">Eliminar</th>
         </tr>
@@ -70,6 +74,23 @@
             <span [class]="getEstadoClass(propiedad.estado)">
               {{ propiedad.estado }}
             </span>
+          </td>
+          <!-- <td class="px-4 py-3">{{ propiedad.imagen }}</td> -->
+
+          <!-- Botón Editar - Mismo estilo -->
+          <td class="px-4 py-3">
+            <button
+              [routerLink]="['/inmobiliaria/detalle', propiedad.id_propiedad]"
+              class="flex items-center gap-2 text-white bg-blue-700 hover:bg-blue-800
+                     focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm
+                     px-4 py-2.5"
+            >
+              <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 18 20">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 4H1m3 4H1m3 4H1m3 4H1m6.071.286a3.429 3.429 0 1 1 6.858 0M4 1h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1Zm9 6.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"/>
+              </svg>
+              Detalle
+            </button>
           </td>
 
           <!-- Botón Editar - Mismo estilo -->

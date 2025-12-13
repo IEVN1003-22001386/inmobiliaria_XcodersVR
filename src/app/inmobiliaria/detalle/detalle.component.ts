@@ -1,13 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
+import { Router, RouterLink, RouterModule } from '@angular/router';
 import { InmobiliariaService } from '../inmobiliaria.service';
 import { Propiedad } from '../propiedades';
+import { NavbarComponent } from '../../navbar/navbar.component';
 
 @Component({
   selector: 'app-detalle',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, NavbarComponent, RouterModule],
   templateUrl: './detalle.component.html',
   styleUrls: ['./detalle.component.css']
 })

@@ -103,4 +103,17 @@ export default class FavoritosComponent implements OnInit {
       propiedad.ciudad.toLowerCase().includes(filter)
     );
   }
+
+  getEstadoClass(estado: string): string {
+    switch(estado.toLowerCase()) {
+      case 'disponible':
+        return 'estado-disponible';
+      case 'vendida':
+        return 'estado-vendida';
+      case 'rentada':
+        return 'estado-rentada';
+      default:
+        return 'estado-disponible';
+    }
+  }
 }

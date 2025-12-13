@@ -2,11 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { InmobiliariaService } from '../inmobiliaria.service';
-
+import { NavbarComponent } from '../../navbar/navbar.component';
 @Component({
   selector: 'app-dashboard-usuario',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, NavbarComponent],
   templateUrl: './dashboard-usuario.component.html',
   styleUrls: ['./dashboard-usuario.component.css']
 })

@@ -1,0 +1,151 @@
+:root {
+        --color-sidebar: #ffffff;
+        --color-accent: #5cb85c;
+        --color-text-dark: #333;
+        --color-text-light: #000000;
+        --color-bg-light: #f4f7f6;
+        --color-card-bg: #ffffff;
+        --color-active-bg: #5cb85c;
+        --color-warning: #ffc107;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background-color: var(--color-bg-light);
+        color: var(--color-text-dark);
+      }
+
+      /* Layout Principal */
+      .app-container {
+        display: flex;
+        min-height: 100vh;
+      }
+      .main-content-area {
+        flex-grow: 1;
+        padding: 20px;
+      }
+      .content {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      /* Sidebar Navigation */
+      .sidebar-nav {
+        width: 250px;
+        background-color: var(--color-sidebar);
+        color: var(--color-text-light);
+        padding-top: 20px;
+        flex-shrink: 0;
+      }
+      .app-logo {
+        padding: 0 20px 20px 20px;
+        font-size: 1.5em;
+        font-weight: 700;
+        color: var(--color-text-light);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        margin-bottom: 10px;
+      }
+      .nav-list {
+        list-style: none;
+        padding: 0;
+      }
+      .nav-item a {
+        display: block;
+        padding: 12px 20px;
+        text-decoration: none;
+        color: var(--color-text-light);
+        transition: background-color 0.2s, border-left 0.2s;
+      }
+      .nav-item a:hover {
+        background-color: #b2ffb4;
+      }
+      .nav-active {
+        background-color: var(--color-active-bg) !important;
+        border-left: 5px solid var(--color-accent);
+        padding-left: 15px !important;
+        font-weight: 600;
+      }
+
+      /* Componentes Generales */
+      .card {
+        background-color: var(--color-card-bg);
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+      .section-title {
+        color: var(--color-sidebar);
+        margin-bottom: 20px;
+        font-size: 1.8em;
+        border-bottom: 2px solid var(--color-accent);
+        padding-bottom: 5px;
+        color: #000000;
+      }
+      .subtitle {
+        color: #444;
+        margin-top: 0;
+        margin-bottom: 15px;
+        font-size: 1.5em;
+      }
+      .btn-primary {
+        background-color: var(--color-accent);
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background-color 0.2s;
+      }
+      .btn-primary:hover {
+        background-color: #4caf50;
+      }
+      .btn-link {
+        background: none;
+        color: var(--color-sidebar);
+        border: none;
+        cursor: pointer;
+        text-decoration: underline;
+        font-size: 0.9em;
+      }
+      .btn-small {
+        padding: 5px 10px;
+        font-size: 0.85em;
+      }
+
+      /* Estilos ESPECÍFICOS: Citas Agendadas */
+      .citas-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        background-color: var(--color-card-bg);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      }
+      .citas-table th,
+      .citas-table td {
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid #f0f0f0;
+      }
+      .citas-table th {
+        background-color: var(--color-sidebar);
+        color: black;
+        font-weight: 600;
+      }
+      .citas-table tbody tr:hover {
+        background-color: #e6f7ff;
+      }
+      .status-confirmed {
+        color: var(--color-accent);
+        font-weight: bold;
+      }
+      .status-pending {
+        color: var(--color-warning);
+        font-weight: bold;
+      }

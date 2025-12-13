@@ -1,7 +1,10 @@
 import { Routes } from '@angular/router';
 
-export default [
-
+export default <Routes>[
+// {
+//         path: '',
+//         loadComponent: () => import('./login/login.component')
+//     },
     {
         path:'propiedades',
         loadComponent:()=>import('./propiedades/propiedades.component')
@@ -61,5 +64,37 @@ export default [
         path: 'login-administrador',
         loadComponent: () => import('./login-administrador/login-administrador.component')
     },
+    {
+        path: 'home',
+        loadComponent: () => import('./home/home.component')
+    },
+    {
+        path: 'citas-agendadas',
+        loadComponent: () => import('./citas-agendadas/citas-agendadas.component').then(m => m.CitasAgendadasComponent)
+    },
+    {
+        path: 'recorridos-hechos',
+        loadComponent: () => import('./recorridos-hechos/recorridos-hechos.component').then(m => m.RecorridosHechosComponent)
+    },
+    {
+        path: 'interaccion',
+        loadComponent: () => import('./interaccion/interaccion.component').then(m => m.InteraccionComponent)
+    },
+    {
+        path: 'favoritos',
+        loadComponent: () => import('./favorit/favorit.component').then(m => m.FavoritComponent)
+    },
+    {
+        path: 'compartidos',
+        loadComponent: () => import('./compartidos/compartidos.component').then(m => m.CompartidosComponent)
+    },
+    {
+        path: 'perfil',
+        loadComponent: () => import('./perfil/perfil.component')
+    },
+
+
+
+
 
 ] as Routes;

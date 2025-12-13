@@ -1,3 +1,4 @@
+<!-- <app-navbar></app-navbar> -->
 <div class="min-h-screen bg-gray-50 py-4 md:py-8">
   <div class="max-w-6xl mx-auto px-4">
     
@@ -32,26 +33,32 @@
         <!-- Columna izquierda: Imagen -->
         <div class="md:w-1/2 p-6">
           <div class="rounded-lg overflow-hidden shadow-md mb-4">
-            <img 
+            <!-- <img 
               [src]="propiedad.imagen || 'https://via.placeholder.com/600x400/cccccc/666666?text=Sin+Imagen'" 
               [alt]="propiedad.titulo"
               class="w-full h-64 md:h-80 object-cover hover:scale-105 transition-transform duration-300"
-            />
+            /> -->
+            <video  src="/imagenes/casa1.mp4" controls
+            class="w-full h-64 md:h-80 object-cover hover:scale-105 transition-transform duration-300">
+           </video>
           </div>
           
           <!-- Mini galería (simulada) -->
           <div class="grid grid-cols-3 gap-2">
             <div class="h-20 bg-gray-200 rounded overflow-hidden cursor-pointer">
-              <img [src]="propiedad.imagen" class="w-full h-full object-cover">
+              <!-- <img [src]="propiedad.imagen" class="w-full h-full object-cover"> -->
+               <video src="/imagenes/casa1.mp4" controls class="w-full h-full object-cover"></video>
             </div>
-            <div class="h-20 bg-gray-300 rounded overflow-hidden cursor-pointer">
+            <div class="h-20 bg-gray-300 rounded overflow-hiddefrenten cursor-pointer">
               <div class="w-full h-full flex items-center justify-center text-gray-500">
-                <i class="fas fa-image"></i>
+                <!-- <i class="fas fa-image"></i> -->
+                 <img src="/imagenes/frente.jpeg" class="fas fa-image">
               </div>
             </div>
             <div class="h-20 bg-gray-300 rounded overflow-hidden cursor-pointer">
               <div class="w-full h-full flex items-center justify-center text-gray-500">
-                <i class="fas fa-video"></i>
+                <!-- <i class="fas fa-video"></i> -->
+                 <img src="/imagenes/lateral.jpeg" class="fas fa-image">
               </div>
             </div>
           </div>

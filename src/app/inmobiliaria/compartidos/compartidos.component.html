@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>XcodersVR - Contenido Compartido</title>
+    <style>
+        /* Variables y Base */
+        :root {
+            --color-sidebar: #ffffff; --color-accent: #5cb85c; --color-text-dark: #333;
+            --color-text-light: #000000; --color-bg-light: #f4f7f6; --color-card-bg: #ffffff;
+            --color-active-bg: #5cb85c;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background-color: var(--color-bg-light); color: var(--color-text-dark); }
+        
+        /* Layout Principal */
+        .app-container { display: flex; min-height: 100vh; }
+        .main-content-area { flex-grow: 1; padding: 20px; }
+        .content { max-width: 1200px; margin: 0 auto; }
+        
+        /* Sidebar Navigation */
+        .sidebar-nav { width: 250px; background-color: var(--color-sidebar); color: var(--color-text-light); padding-top: 20px; flex-shrink: 0; }
+        .app-logo { padding: 0 20px 20px 20px; font-size: 1.5em; font-weight: 700; color: var(--color-text-light); border-bottom: 1px solid rgba(255, 255, 255, 0.1); margin-bottom: 10px; }
+        .nav-list { list-style: none; padding: 0; }
+        .nav-item a { display: block; padding: 12px 20px; text-decoration: none; color: var(--color-text-light); transition: background-color 0.2s, border-left 0.2s; }
+        .nav-item a:hover { background-color: #a9f2a9; }
+        .nav-active { background-color: var(--color-active-bg) !important; border-left: 5px solid var(--color-accent); padding-left: 15px !important; font-weight: 600; }
+        
+        /* Componentes Generales */
+        .card { background-color: var(--color-card-bg); padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .section-title { color: var(--color-sidebar); margin-bottom: 20px; font-size: 1.8em; border-bottom: 1px solid var(--color-accent); padding-bottom: 5px; color: #000000;}
+        .subtitle { color: #444; margin-top: 0; margin-bottom: 15px; font-size: 1.5em; }
+        .btn-primary { background-color: var(--color-accent); color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; transition: background-color 0.2s; }
+        .btn-primary:hover { background-color: #4CAF50; }
+        .btn-link { background: none; color: var(--color-sidebar); border: none; cursor: pointer; text-decoration: underline; font-size: 0.9em; }
+
+        /* Estilos ESPECÍFICOS: Compartidos (VISTA DE PESTAÑAS) */
+        .tabs-container { padding: 0; }
+        .tab-buttons { display: flex; border-bottom: 1px solid #ddd; }
+        .tab-button { padding: 12px 20px; border: none; background: none; cursor: pointer; font-weight: 600; transition: color 0.2s, border-bottom 0.2s; font-size: 1em; }
+        .tab-active { color: var(--color-accent); border-bottom: 3px solid var(--color-accent); }
+        .tab-inactive { color: #666; }
+        .tab-content { padding: 20px; }
+        .shared-list { list-style: none; padding: 0; }
+        .list-item-shared { padding: 15px; border: 1px solid #f0f0f0; margin-bottom: 10px; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; background-color: #fff; border-left: 4px solid var(--color-sidebar); }
+        .date-shared { color: #999; font-size: 0.85em; margin-left: 20px; }
+    </style>
+</head>
+<body>
+    <!-- <app-navbar></app-navbar> -->
+    <div class="app-container">
+        <nav class="sidebar-nav">
+            <div class="app-logo">XcodersVR</div>
+            <ul class="nav-list">
+                <li class="nav-item"><a [routerLink]="['../dashboard-usuario']" class="nav-link">Inicio</a></li>
+                <li class="nav-item"><a [routerLink]="['../interaccion']" class="nav-link">Interacción</a></li>
+                <li class="nav-item"><a [routerLink]="['../citas-agendadas']"class="nav-link">Citas Agendadas</a></li>
+                <li class="nav-item"><a [routerLink]="['../recorridos-hechos']" class="nav-link">Recorridos Hechos</a></li>
+                <li class="nav-item"><a [routerLink]="['../compartidos']"  class="nav-link nav-active">Compartidos</a></li>
+                <li class="nav-item"><a [routerLink]="['../favoritos']"class="nav-link">♥ Favoritos</a></li>
+            </ul>
+        </nav>
+        
+        <div class="main-content-area">
+            <main class="content">
+                <h1 class="section-title">Contenido Compartido</h1>
+
+                <div class="tabs-container card">
+                    <div class="tab-buttons">
+                        <button class="tab-button tab-active">Favoritos (2)</button>
+                        <button class="tab-button tab-inactive">Enviados (5)</button>
+                    </div>
+
+                    <div class="tab-content">
+                        <ul class="shared-list">
+                            <li class="list-item-shared">
+                                <div>
+                                    <strong>Recorrido: Casa Moderna en León</strong>
+                                    <span class="date-shared">Compartido el 2025-12-01</span>
+                                </div>
+                                <button class="btn-primary btn-small">Acceder</button>
+                            </li>
+                            <li class="list-item-shared">
+                                <div>
+                                    <strong>Artículo: Nuevas Tendencias de estilo</strong>
+                                    <span class="date-shared">Compartido el 2025-11-25</span>
+                                </div>
+                                <button class="btn-primary btn-small">Leer</button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

@@ -179,7 +179,7 @@
                 <label for="nombre-completo">Nombre Completo</label>
                 <div class="input-wrapper">
                     <i class="fas fa-user"></i>
-                    <input type="text" id="nombre-completo" placeholder="">
+                    <input type="text" id="nombre-completo" [(ngModel)]="nombre" name="nombre" placeholder="">
                 </div>
             </div>
 
@@ -187,7 +187,7 @@
                 <label for="correo-electronico">Correo Electrónico</label>
                 <div class="input-wrapper input-highlighted">
                     <i class="fas fa-envelope"></i>
-                    <input type="email" id="correo-electronico" value="admin" class="highlighted-input">
+                    <input type="email" id="correo-electronico" [(ngModel)]="email" name="email" value="admin" class="highlighted-input">
                 </div>
             </div>
 
@@ -195,7 +195,7 @@
                 <label for="contrasena">Contraseña</label>
                 <div class="input-wrapper">
                     <i class="fas fa-lock"></i>
-                    <input type="password" id="contrasena" value="********">
+                    <input type="password" [(ngModel)]="contrasena" name="contrasena" id="contrasena" value="********">
                     <i class="fas fa-eye show-password-icon"></i>
                 </div>
                 <p class="input-hint">Mínimo 8 caracteres</p>
@@ -210,7 +210,7 @@
                 </div>
             </div>
             
-            <button type="submit" class="register-button">Registrarse</button>
+            <button type="submit" (click)="registrar()" class="register-button">Registrarse</button>
             
             <div class="login-link-container">
                 <p>¿Ya tienes una cuenta? <a href="#">Inicia sesión aquí</a></p>
